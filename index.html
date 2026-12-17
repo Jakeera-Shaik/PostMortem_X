@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostMortem-X | Azure Incident Copilot</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0b0f19;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 1.5rem; color: #f8fafc; letter-spacing: 0.5px; }
+    .badge {
+      background: #0ea5e922;
+      color: #38bdf8;
+      border: 1px solid #0284c7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .alert-bar {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .alert-bar label {
+      display: block;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .input-row { display: flex; gap: 12px; }
+    textarea {
+      flex: 1;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.95rem;
+      resize: none;
+      height: 54px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    #diagnoseBtn {
+      background: #0284c7;
+      color: white;
+      padding: 0 24px;
+      font-size: 0.95rem;
+    }
+    #diagnoseBtn:hover { background: #0369a1; }
+    #diagnoseBtn:disabled { opacity: 0.5; cursor: wait; }
+    .presets { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .preset-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border: 1px solid #334155;
+    }
+    .preset-btn:hover { background: #334155; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 300px;
+    }
+    .card.hindsight { border-color: #0284c7; box-shadow: 0 0 20px #0ea5e915; }
+    .card.stateless { border-color: #475569; box-shadow: 0 0 18px #64748b1a; }
+   
+    .card.memory { border-color: #6366f1; box-shadow: 0 0 18px #6366f120; }
+    .card-header {
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+    .hdr-off { background: #1f2937; color: #9ca3af; }
+    .hdr-on { background: #0c4a6e; color: #7dd3fc; }
+    .hdr-mem { background: #1e1b4b; color: #a5b4fc; }
+    .card-body {
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .card-body ul, .card-body ol {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+    }
+    .card-body li {
+      margin-bottom: 5px;
+    }
+    .card-body::-webkit-scrollbar { width: 6px; }
+    .card-body::-webkit-scrollbar-track { background: #0f172a; }
+    .card-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .card-body::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .card-body h1, .card-body h2, .card-body h3 { margin: 10px 0 6px; color: #f8fafc; font-size: 1rem; }
+    .card-body pre {
+      background: #020617;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 8px 0;
+      border: 1px solid #1e293b;
+    }
+    .card-body code { font-family: Consolas, monospace; color: #38bdf8; }
+    .card-body table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.82rem; }
+    .card-body th, .card-body td { border: 1px solid #334155; padding: 6px; text-align: left; }
+    .memory-item {
+      background: #0f172a;
+      border-left: 3px solid #6366f1;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+    .feedback-box {
+      border-top: 1px solid #1e293b;
+      padding: 14px 16px;
+      background: #0f172a;
+    }
+    .feedback-box input {
+      width: 100%;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .fb-btns { display: flex; gap: 10px; }
+    .btn-work { flex: 1; background: #16a34a; color: white; padding: 8px; }
+    .btn-fail { flex: 1; background: #dc2626; color: white; padding: 8px; }
+    #fbStatus { margin-top: 8px; font-size: 0.8rem; color: #4ade80; }
+    .placeholder { color: #64748b; font-style: italic; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>PostMortem-X</h1>
+      <span class="badge">Powered by Hindsight Memory</span>
+    </div>
+    <span style="font-size:0.85rem; color:#94a3b8;">Azure Incident & Outage Copilot</span>
+  </header>
+
+  <div class="alert-bar">
+    <label>Incoming Azure Monitor Alert</label>
+    <div class="input-row">
+      <textarea id="alertInput">payments-api (AKS) throwing 503 Gateway Timeout and Redis connection pool exhausted</textarea>
+      <button id="diagnoseBtn" onclick="runDiagnose()">Diagnose Incident</button>
+    </div>
+    <div class="presets">
+      <button class="preset-btn" onclick="setAlert('payments-api (AKS) throwing 503 Gateway Timeout and Redis connection pool exhausted')">payments-api 503</button>
+      <button class="preset-btn" onclick="setAlert('auth-gateway seeing HTTP 429 and JWT signature timeout spikes')">auth-gateway 429</button>
+      <button class="preset-btn" onclick="setAlert('order-processor dead-letter queue spike on Azure Service Bus')">order-processor DLQ</button>
+      <button class="preset-btn" onclick="setAlert('inventory-sync Azure Cosmos DB HTTP 429 Request rate is large')">inventory-sync Cosmos 429</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card stateless">
+      <div class="card-header hdr-off">
+        <span>Standard AI (Memory: OFF)</span>
+        <span>Stateless</span>
+      </div>
+      <div class="card-body" id="statelessOut">
+        <p class="placeholder">Click "Diagnose Incident" to compare generic AI vs. Hindsight-powered PostMortem-X.</p>
+      </div>
+    </div>
+
+    <div class="card hindsight">
+      <div class="card-header hdr-on">
+        <span>PostMortem-X (Memory: ON)</span>
+        <span>Hindsight Recall</span>
+      </div>
+      <div class="card-body" id="hindsightOut">
+        <p class="placeholder">Waiting for alert...</p>
+      </div>
+    </div>
+
+    <div class="card memory">
+      <div class="card-header hdr-mem">
+        <span>Hindsight Memory Bank</span>
+        <span>Live Recall</span>
+      </div>
+      <div class="card-body" id="memoryOut">
+        <p class="placeholder">Recalled past incidents will appear here.</p>
+      </div>
+      <div class="feedback-box">
+        <input type="text" id="fbNote" placeholder="Add a quick resolution note..." />
+        <div class="fb-btns">
+          <button class="btn-work" onclick="sendFeedback('WORKED')">✓ Fix Worked</button>
+          <button class="btn-fail" onclick="sendFeedback('FAILED')">✗ Fix Failed</button>
+        </div>
+        <div id="fbStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = "http://127.0.0.1:8000";
+
+    function setAlert(text) {
+      document.getElementById("alertInput").value = text;
+      document.getElementById("fbStatus").textContent = "";
+      document.getElementById("fbNote").value = "";
+      document.getElementById("statelessOut").innerHTML = "<p class='placeholder'>Click \"Diagnose Incident\" to compare generic AI vs. Hindsight-powered PostMortem-X.</p>";
+      document.getElementById("hindsightOut").innerHTML = "<p class='placeholder'>Waiting for alert...</p>";
+      document.getElementById("memoryOut").innerHTML = "<p class='placeholder'>Recalled past incidents will appear here.</p>";
+    }
+
+    async function runDiagnose() {
+      const btn = document.getElementById("diagnoseBtn");
+      const alertText = document.getElementById("alertInput").value.trim();
+      if (!alertText) return;
+
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+      document.getElementById("fbStatus").textContent = "";
+      document.getElementById("fbNote").value = "";
+      document.getElementById("statelessOut").innerHTML = "<p class='placeholder'>Generating baseline response...</p>";
+      document.getElementById("hindsightOut").innerHTML = "<p class='placeholder'>Recalling Hindsight memories & analyzing...</p>";
+      document.getElementById("memoryOut").innerHTML = "<p class='placeholder'>Querying bank...</p>";
+
+      try {
+        const res = await fetch(`${API}/diagnose`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ alert_text: alertText })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "API error");
+
+        document.getElementById("statelessOut").innerHTML = marked.parse(data.stateless_response || "");
+        document.getElementById("hindsightOut").innerHTML = marked.parse(data.hindsight_response || "");
+
+        const memChunks = (data.recalled_memories || "").split("\n\n").filter(Boolean);
+        document.getElementById("memoryOut").innerHTML = memChunks.length
+          ? memChunks.map(m => `<div class="memory-item">${m}</div>`).join("")
+          : "<p class='placeholder'>No matching memories recalled.</p>";
+      } catch (err) {
+        document.getElementById("hindsightOut").innerHTML = `<p style="color:#f87171;">Error: ${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Diagnose Incident";
+      }
+    }
+
+    async function sendFeedback(outcome) {
+      const alertText = document.getElementById("alertInput").value.trim();
+      const notes = document.getElementById("fbNote").value.trim() || `Marked as ${outcome} from live dashboard`;
+      const statusEl = document.getElementById("fbStatus");
+      statusEl.textContent = "Saving to Hindsight...";
+
+      try {
+        const res = await fetch(`${API}/feedback`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ incident_summary: alertText, outcome, notes })
+        });
+        if (!res.ok) throw new Error("Failed to save");
+        statusEl.textContent = `Saved (${outcome}) to Hindsight memory bank!`;
+        document.getElementById("fbNote").value = "";
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
