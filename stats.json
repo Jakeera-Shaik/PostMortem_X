@@ -1,0 +1,43 @@
+{
+  "banks": {
+    "postmortem-x": {
+      "seeded_incidents": 6,
+      "repeated_mistakes_prevented": 13,
+      "live_feedback_count": 2
+    },
+    "payments-team": {
+      "seeded_incidents": 0,
+      "repeated_mistakes_prevented": 0,
+      "live_feedback_count": 0
+    },
+    "platform-aks": {
+      "seeded_incidents": 0,
+      "repeated_mistakes_prevented": 0,
+      "live_feedback_count": 0
+    },
+    "data-cosmos": {
+      "seeded_incidents": 0,
+      "repeated_mistakes_prevented": 0,
+      "live_feedback_count": 0
+    }
+  },
+  "history": [
+    {
+      "id": "7a0f48489301",
+      "timestamp": "2026-12-19T15:59:49.683467+00:00",
+      "bank_id": "postmortem-x",
+      "outcome": "WORKED",
+      "incident_summary": "payments-api Redis connection pool exhausted again with 503 errors",
+      "notes": "Verified via uploaded logs that 14,220 stale session:* keys with no TTL were saturating the Redis pool (max_connections=500, active=410). Skipped pod restarts per INC-2026-017 warning, increased Redis maxclients to 500, and purged stale session:* keys with redis-cli. Checkout p99 latency and 503 Gateway Timeouts cleared within 3 minutes."
+    },
+    {
+      "id": "34093925729f",
+      "timestamp": "2026-12-19T15:24:09.302815+00:00",
+      "bank_id": "postmortem-x",
+      "outcome": "WORKED",
+      "incident_summary": "payments-api (AKS) throwing 503 Gateway Timeout and Redis connection pool exhausted",
+      "notes": "Increased Redis max_connections to 500 and cleared stale session:* keys using redis-cli. 503 errors resolved in 4 minutes without restarting AKS pods."
+    }
+  ],
+  "latest_webhook": null
+}

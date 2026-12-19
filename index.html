@@ -12,42 +12,270 @@
       background: #0b0f19;
       color: #e2e8f0;
       min-height: 100vh;
-      padding: 20px;
+      padding: 16px 20px;
     }
+
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #1e293b;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand h1 { font-size: 1.5rem; color: #f8fafc; letter-spacing: 0.5px; }
+    .brand h1 { font-size: 1.45rem; color: #f8fafc; letter-spacing: 0.5px; }
     .badge {
       background: #0ea5e922;
       color: #38bdf8;
       border: 1px solid #0284c7;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
     }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .bank-selector-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+    .bank-selector-wrap label {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+    }
+    #bankSelect {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    #bankSelect:focus { border-color: #6366f1; }
+    .tagline { font-size: 0.84rem; color: #94a3b8; }
+
+    /* Analytics Strip & Timeline Drawer */
+    .analytics-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+    }
+    .stat-pill .stat-label { color: #94a3b8; }
+    .stat-pill .stat-value {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #f8fafc;
+    }
+    .stat-pill.retained .stat-value { color: #818cf8; }
+    .stat-pill.prevented .stat-value { color: #38bdf8; }
+    .stat-pill.feedback .stat-value { color: #4ade80; }
+    .feed-toggle-btn {
+      background: #1e1b4b;
+      color: #c7d2fe;
+      border: 1px solid #6366f166;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .feed-toggle-btn:hover { background: #312e81; }
+
+    .timeline-drawer {
+      display: none;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 3px solid #6366f1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .timeline-drawer.open { display: block; }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: #c7d2fe;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .timeline-list { display: flex; flex-direction: column; gap: 6px; }
+    .timeline-item {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .timeline-item:hover { border-color: #6366f1; }
+    .timeline-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+    }
+    .timeline-summary {
+      color: #e2e8f0;
+      font-weight: 600;
+      flex: 1;
+      min-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 0.71rem;
+    }
+    .outcome-chip {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .outcome-worked { background: #14532d; color: #86efac; border: 1px solid #22c55e66; }
+    .outcome-failed { background: #450a0a; color: #fca5a5; border: 1px solid #ef444466; }
+    .timeline-note {
+      display: none;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid #1e293b;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+    .timeline-item.expanded .timeline-note { display: block; }
+    .timeline-item.expanded .timeline-summary { white-space: normal; }
+
+    /* Flow Bar */
+    .flow-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      background: #111827;
+      border: 1px solid #1e293b;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .flow-step.active {
+      border-color: #22c55e;
+      color: #86efac;
+      background: #052e16;
+    }
+
+    /* Alert Input Bar */
     .alert-bar {
       background: #111827;
       border: 1px solid #334155;
       border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .alert-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
     .alert-bar label {
-      display: block;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: #94a3b8;
-      margin-bottom: 8px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
+    .ingest-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: #334155; color: #f8fafc; }
+    .tool-btn.webhook {
+      border-color: #0284c788;
+      color: #7dd3fc;
+      background: #0c4a6e55;
+    }
+    .tool-btn.webhook:hover { background: #0c4a6e; }
+    #ingestStatus {
+      font-size: 0.73rem;
+      color: #38bdf8;
+    }
+
     .input-row { display: flex; gap: 12px; }
     textarea {
       flex: 1;
@@ -55,10 +283,17 @@
       color: #f8fafc;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 12px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.9rem;
       resize: none;
       height: 54px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    textarea:focus { outline: none; border-color: #0284c7; }
+    #alertInput.drag-over {
+      border: 2px dashed #38bdf8;
+      background: #0c4a6e33;
+      box-shadow: 0 0 18px #0ea5e944;
     }
     button {
       cursor: pointer;
@@ -70,25 +305,38 @@
     #diagnoseBtn {
       background: #0284c7;
       color: white;
-      padding: 0 24px;
-      font-size: 0.95rem;
+      padding: 0 22px;
+      font-size: 0.92rem;
+      white-space: nowrap;
     }
     #diagnoseBtn:hover { background: #0369a1; }
     #diagnoseBtn:disabled { opacity: 0.5; cursor: wait; }
-    .presets { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .presets { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .preset-btn {
       background: #1e293b;
       color: #cbd5e1;
-      padding: 5px 10px;
-      font-size: 0.78rem;
+      padding: 4px 10px;
+      font-size: 0.76rem;
       border: 1px solid #334155;
     }
     .preset-btn:hover { background: #334155; }
+    .drop-hint {
+      margin-left: auto;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    /* 3-Column Grid */
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr 0.85fr;
-      gap: 16px;
+      grid-template-columns: 0.95fr 1.15fr 0.95fr;
+      gap: 14px;
       align-items: stretch;
+    }
+    @media (max-width: 1120px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { height: auto; min-height: 360px; max-height: 620px; }
     }
     .card {
       background: #111827;
@@ -97,15 +345,15 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      height: 300px;
+      height: calc(100vh - 330px);
+      min-height: 410px;
     }
-    .card.hindsight { border-color: #0284c7; box-shadow: 0 0 20px #0ea5e915; }
     .card.stateless { border-color: #475569; box-shadow: 0 0 18px #64748b1a; }
-   
+    .card.hindsight { border-color: #0284c7; box-shadow: 0 0 20px #0ea5e925; }
     .card.memory { border-color: #6366f1; box-shadow: 0 0 18px #6366f120; }
     .card-header {
-      padding: 12px 16px;
-      font-size: 0.85rem;
+      padding: 11px 14px;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -118,65 +366,308 @@
     .hdr-on { background: #0c4a6e; color: #7dd3fc; }
     .hdr-mem { background: #1e1b4b; color: #a5b4fc; }
     .card-body {
-      padding: 16px 18px;
-      font-size: 0.88rem;
-      line-height: 1.6;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      line-height: 1.55;
       flex: 1;
       overflow-y: auto;
     }
-    .card-body ul, .card-body ol {
-      padding-left: 20px;
-      margin: 6px 0 12px;
-    }
-    .card-body li {
-      margin-bottom: 5px;
-    }
-    .card-body::-webkit-scrollbar { width: 6px; }
-    .card-body::-webkit-scrollbar-track { background: #0f172a; }
-    .card-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    .card-body::-webkit-scrollbar-thumb:hover { background: #475569; }
-    .card-body h1, .card-body h2, .card-body h3 { margin: 10px 0 6px; color: #f8fafc; font-size: 1rem; }
+    .card-body ul, .card-body ol { padding-left: 18px; margin: 6px 0 10px; }
+    .card-body li { margin-bottom: 4px; }
+    .card-body::-webkit-scrollbar, .timeline-drawer::-webkit-scrollbar, .modal-body::-webkit-scrollbar { width: 6px; }
+    .card-body::-webkit-scrollbar-track, .timeline-drawer::-webkit-scrollbar-track, .modal-body::-webkit-scrollbar-track { background: #0f172a; }
+    .card-body::-webkit-scrollbar-thumb, .timeline-drawer::-webkit-scrollbar-thumb, .modal-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .card-body h1, .card-body h2, .card-body h3 { margin: 8px 0 5px; color: #f8fafc; font-size: 0.95rem; }
     .card-body pre {
+      position: relative;
       background: #020617;
-      padding: 10px;
+      padding: 28px 10px 10px 10px;
       border-radius: 6px;
       overflow-x: auto;
       margin: 8px 0;
       border: 1px solid #1e293b;
+      font-size: 0.8rem;
     }
-    .card-body code { font-family: Consolas, monospace; color: #38bdf8; }
-    .card-body table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.82rem; }
-    .card-body th, .card-body td { border: 1px solid #334155; padding: 6px; text-align: left; }
-    .memory-item {
+    .card-body pre.no-copy-pad { padding: 8px 10px; }
+    .card-body code { font-family: Consolas, ui-monospace, monospace; color: #38bdf8; }
+    .copy-code-btn {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .copy-code-btn.copied { background: #15803d; color: #dcfce7; border-color: #22c55e; }
+
+    /* Severity, Confidence & Blast Radius */
+    .diag-meta-box {
       background: #0f172a;
-      border-left: 3px solid #6366f1;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
       padding: 10px 12px;
-      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .sev-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .sev-1 { background: #450a0a; color: #fca5a5; border: 1px solid #ef4444; }
+    .sev-2 { background: #451a03; color: #fcd34d; border: 1px solid #f59e0b; }
+    .sev-3 { background: #172554; color: #93c5fd; border: 1px solid #3b82f6; }
+    .conf-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #1e1b4b;
+      color: #c7d2fe;
+      border: 1px solid #6366f1;
+    }
+    .conf-low { background: #1f2937; color: #cbd5e1; border-color: #475569; }
+    .blast-radius {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+    .blast-radius strong { color: #7dd3fc; }
+
+    .live-pill {
+      display: inline-block;
+      background: #14532d;
+      color: #86efac;
+      border: 1px solid #22c55e;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .prevented-pill {
+      display: inline-block;
+      background: #451a03;
+      color: #fdba74;
+      border: 1px solid #f97316;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      margin-left: 4px;
+    }
+
+    /* Memory Cards */
+    .structured-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 3px solid #6366f1;
+      border-radius: 6px;
+      padding: 10px 12px;
       margin-bottom: 10px;
       font-size: 0.82rem;
-      color: #cbd5e1;
+    }
+    .structured-card h4 {
+      color: #c7d2fe;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+    .structured-row { margin-bottom: 4px; color: #cbd5e1; }
+    .structured-row strong { color: #f8fafc; }
+    .why-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-left: 3px solid #38bdf8;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+    .why-card h4 { color: #7dd3fc; font-size: 0.8rem; margin-bottom: 5px; }
+    .raw-toggle {
+      font-size: 0.75rem;
+      color: #818cf8;
+      cursor: pointer;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .memory-item {
+      background: #020617;
+      border-left: 2px solid #475569;
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      color: #94a3b8;
       white-space: pre-wrap;
     }
+
+    /* Feedback Box */
     .feedback-box {
       border-top: 1px solid #1e293b;
-      padding: 14px 16px;
+      padding: 12px 14px;
       background: #0f172a;
     }
-    .feedback-box input {
-      width: 100%;
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-      margin-bottom: 10px;
+    .feedback-box label {
+      display: block;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-bottom: 5px;
     }
-    .fb-btns { display: flex; gap: 10px; }
-    .btn-work { flex: 1; background: #16a34a; color: white; padding: 8px; }
-    .btn-fail { flex: 1; background: #dc2626; color: white; padding: 8px; }
-    #fbStatus { margin-top: 8px; font-size: 0.8rem; color: #4ade80; }
+    .feedback-box textarea {
+      width: 100%;
+      height: 52px;
+      font-size: 0.8rem;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      background: #1e293b;
+    }
+    .fb-btns { display: flex; gap: 8px; margin-bottom: 8px; }
+    .btn-work { flex: 1; background: #16a34a; color: white; padding: 7px; font-size: 0.82rem; }
+    .btn-work:hover { background: #15803d; }
+    .btn-fail { flex: 1; background: #dc2626; color: white; padding: 7px; font-size: 0.82rem; }
+    .btn-fail:hover { background: #b91c1c; }
+    .export-row { display: flex; gap: 8px; }
+    .btn-export {
+      flex: 1;
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      border: 1px solid #6366f1;
+    }
+    .btn-export:hover { background: #4338ca; }
+    .btn-export:disabled { opacity: 0.55; cursor: wait; }
+    .btn-print {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      border: 1px solid #334155;
+    }
+    .btn-print:hover { background: #334155; }
+    #fbStatus { margin-top: 6px; font-size: 0.76rem; color: #4ade80; min-height: 16px; }
     .placeholder { color: #64748b; font-style: italic; }
+
+    /* Report Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #111827;
+      border: 1px solid #6366f1;
+      box-shadow: 0 0 36px #6366f133;
+      border-radius: 12px;
+      width: min(920px, 100%);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #1e1b4b;
+      border-bottom: 1px solid #312e81;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .modal-header h3 { font-size: 0.95rem; color: #e0e7ff; }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+    .modal-body h1, .modal-body h2, .modal-body h3 {
+      color: #f8fafc;
+      margin: 14px 0 6px;
+    }
+    .modal-body h2 {
+      font-size: 1.05rem;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 4px;
+      color: #7dd3fc;
+    }
+    .modal-body ul, .modal-body ol { padding-left: 20px; margin: 6px 0 10px; }
+    .modal-body pre {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .modal-body code { font-family: Consolas, ui-monospace, monospace; color: #38bdf8; }
+    .modal-body table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.82rem; }
+    .modal-body th, .modal-body td { border: 1px solid #334155; padding: 6px 8px; text-align: left; }
+    .modal-body th { background: #1e293b; }
+
+    /* Print styling for clean PDF export */
+    @media print {
+      body > *:not(#reportModal) { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; padding: 0 !important; }
+      #reportModal {
+        display: block !important;
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .modal-card {
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        max-height: none !important;
+        width: 100% !important;
+      }
+      .modal-header {
+        background: #f8fafc !important;
+        border-bottom: 2px solid #0284c7 !important;
+      }
+      .modal-header h3 { color: #0f172a !important; }
+      .modal-actions { display: none !important; }
+      .modal-body {
+        color: #111827 !important;
+        overflow: visible !important;
+        padding: 16px 8px !important;
+      }
+      .modal-body h1, .modal-body h2, .modal-body h3 { color: #0f172a !important; }
+      .modal-body h2 { border-bottom-color: #cbd5e1 !important; color: #0369a1 !important; }
+      .modal-body pre {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .modal-body code { color: #0f172a !important; }
+      .modal-body th { background: #e2e8f0 !important; }
+      .modal-body th, .modal-body td { border-color: #cbd5e1 !important; }
+    }
   </style>
 </head>
 <body>
@@ -185,20 +676,81 @@
       <h1>PostMortem-X</h1>
       <span class="badge">Powered by Hindsight Memory</span>
     </div>
-    <span style="font-size:0.85rem; color:#94a3b8;">Azure Incident & Outage Copilot</span>
+    <div class="header-controls">
+      <div class="bank-selector-wrap">
+        <label for="bankSelect">Memory Bank</label>
+        <select id="bankSelect" onchange="onBankChange()">
+          <option value="postmortem-x">postmortem-x (Default / All Prod)</option>
+          <option value="payments-team">payments-team</option>
+          <option value="platform-aks">platform-aks</option>
+          <option value="data-cosmos">data-cosmos</option>
+        </select>
+      </div>
+      <span class="tagline">Azure Incident &amp; Outage Copilot</span>
+    </div>
   </header>
 
+  <div class="analytics-strip">
+    <div class="stat-group">
+      <div class="stat-pill retained">
+        <span class="stat-label">Incidents Retained</span>
+        <span class="stat-value" id="statRetained">0</span>
+      </div>
+      <div class="stat-pill prevented">
+        <span class="stat-label">Repeated Mistakes Prevented</span>
+        <span class="stat-value" id="statPrevented">0</span>
+      </div>
+      <div class="stat-pill feedback">
+        <span class="stat-label">Live Feedback Saved</span>
+        <span class="stat-value" id="statFeedback">0</span>
+      </div>
+    </div>
+    <button type="button" class="feed-toggle-btn" onclick="toggleFeedDrawer()">
+      <span id="feedArrow">&#9656;</span>
+      Recent Live Learning Feed (<span id="feedCount">0</span>)
+    </button>
+  </div>
+
+  <div class="timeline-drawer" id="timelineDrawer">
+    <div class="timeline-header">
+      <span>Recent Live Learning Feed &mdash; Bank: <span id="feedBankLabel">postmortem-x</span></span>
+      <button type="button" class="tool-btn" onclick="refreshStats()">Refresh</button>
+    </div>
+    <div class="timeline-list" id="timelineList">
+      <p class="placeholder">No live engineer feedback saved in this bank yet.</p>
+    </div>
+  </div>
+
+  <div class="flow-bar" id="flowBar">
+    <span class="flow-step" id="st1">1. Incident</span> &rarr;
+    <span class="flow-step" id="st2">2. Memory Recall</span> &rarr;
+    <span class="flow-step" id="st3">3. Action</span> &rarr;
+    <span class="flow-step" id="st4">4. Outcome</span> &rarr;
+    <span class="flow-step" id="st5">5. New Memory</span> &rarr;
+    <span class="flow-step" id="st6">6. Future Recall</span>
+  </div>
+
   <div class="alert-bar">
-    <label>Incoming Azure Monitor Alert</label>
+    <div class="alert-label-row">
+      <label for="alertInput">Incoming Azure Monitor Alert</label>
+      <div class="ingest-actions">
+        <span id="ingestStatus"></span>
+        <input type="file" id="logFileInput" accept=".log,.txt" style="display:none;" onchange="handleFileSelect(event)" />
+        <button type="button" class="tool-btn" onclick="document.getElementById('logFileInput').click()">Upload .log/.txt</button>
+        <button type="button" class="tool-btn webhook" onclick="loadLatestWebhook()">Load Latest Webhook</button>
+      </div>
+    </div>
     <div class="input-row">
-      <textarea id="alertInput">payments-api (AKS) throwing 503 Gateway Timeout and Redis connection pool exhausted</textarea>
+      <textarea id="alertInput" placeholder="Paste an Azure Monitor alert or drag &amp; drop a .log / .txt file here...">payments-api (AKS) throwing 503 Gateway Timeout and Redis connection pool exhausted</textarea>
       <button id="diagnoseBtn" onclick="runDiagnose()">Diagnose Incident</button>
     </div>
     <div class="presets">
       <button class="preset-btn" onclick="setAlert('payments-api (AKS) throwing 503 Gateway Timeout and Redis connection pool exhausted')">payments-api 503</button>
+      <button class="preset-btn" onclick="setAlert('payments-api Redis connection pool exhausted again with 503 errors')">payments-api follow-up</button>
       <button class="preset-btn" onclick="setAlert('auth-gateway seeing HTTP 429 and JWT signature timeout spikes')">auth-gateway 429</button>
       <button class="preset-btn" onclick="setAlert('order-processor dead-letter queue spike on Azure Service Bus')">order-processor DLQ</button>
       <button class="preset-btn" onclick="setAlert('inventory-sync Azure Cosmos DB HTTP 429 Request rate is large')">inventory-sync Cosmos 429</button>
+      <span class="drop-hint">Tip: Drag &amp; drop .log / .txt onto the alert box</span>
     </div>
   </div>
 
@@ -226,32 +778,386 @@
     <div class="card memory">
       <div class="card-header hdr-mem">
         <span>Hindsight Memory Bank</span>
-        <span>Live Recall</span>
+        <span id="activeBankBadge">postmortem-x</span>
       </div>
       <div class="card-body" id="memoryOut">
-        <p class="placeholder">Recalled past incidents will appear here.</p>
+        <p class="placeholder">Structured memory match &amp; recall reasoning will appear here.</p>
       </div>
       <div class="feedback-box">
-        <input type="text" id="fbNote" placeholder="Add a quick resolution note..." />
+        <label for="fbNote">Log Live Outcome to Hindsight (required):</label>
+        <textarea id="fbNote" placeholder="e.g. Increased Redis max_connections to 500 and cleared stale sessions. Recovered in 4 min."></textarea>
         <div class="fb-btns">
-          <button class="btn-work" onclick="sendFeedback('WORKED')">✓ Fix Worked</button>
-          <button class="btn-fail" onclick="sendFeedback('FAILED')">✗ Fix Failed</button>
+          <button class="btn-work" onclick="sendFeedback('WORKED')">&#10003; Fix Worked</button>
+          <button class="btn-fail" onclick="sendFeedback('FAILED')">&#10007; Fix Failed</button>
+        </div>
+        <div class="export-row">
+          <button type="button" class="btn-export" id="exportBtn" onclick="exportPostMortem(false)">Export Post-Mortem (.md)</button>
+          <button type="button" class="btn-print" id="printPdfBtn" onclick="exportPostMortem(true)">Print / PDF</button>
         </div>
         <div id="fbStatus"></div>
       </div>
     </div>
   </div>
 
+  <!-- Post-Mortem Report Preview / Print Modal -->
+  <div class="modal-backdrop" id="reportModal" onclick="onModalBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Generated Post-Mortem Report</h3>
+        <div class="modal-actions">
+          <button type="button" class="tool-btn" onclick="downloadCurrentReport()">Download .md</button>
+          <button type="button" class="btn-export" style="flex:none; padding:5px 12px;" onclick="window.print()">Print / Save as PDF</button>
+          <button type="button" class="tool-btn" onclick="closeReportModal()">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalReportBody"></div>
+    </div>
+  </div>
+
   <script>
     const API = "http://127.0.0.1:8000";
+
+    const appState = {
+      currentBank: "postmortem-x",
+      lastDiagnosis: null,
+      lastOutcome: "PENDING",
+      lastReportMarkdown: "",
+      lastReportFilename: "postmortem-report.md",
+      historyItems: [],
+      feedOpen: false
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function highlightFlow(steps) {
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`st${i}`);
+        if (el) el.classList.toggle("active", steps.includes(i));
+      }
+    }
+
+    function setIngestStatus(msg, color = "#38bdf8") {
+      const el = document.getElementById("ingestStatus");
+      if (!el) return;
+      el.style.color = color;
+      el.textContent = msg;
+    }
+
+    function formatTimestamp(isoStr) {
+      if (!isoStr) return "";
+      const dt = new Date(isoStr);
+      if (Number.isNaN(dt.getTime())) return isoStr;
+      return dt.toLocaleString(undefined, {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(temp);
+          ok ? resolve() : reject(new Error("Copy failed"));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function attachCopyButtons(containerEl) {
+      if (!containerEl) return;
+      const codeBlocks = containerEl.querySelectorAll("pre > code");
+      codeBlocks.forEach((codeEl) => {
+        const pre = codeEl.parentElement;
+        if (!pre || pre.querySelector(".copy-code-btn")) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-code-btn";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", async () => {
+          const rawCmd = (codeEl.textContent || "").trim();
+          try {
+            await copyTextToClipboard(rawCmd);
+            btn.textContent = "Copied!";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = "Copy";
+              btn.classList.remove("copied");
+            }, 1600);
+          } catch (err) {
+            btn.textContent = "Failed";
+            setTimeout(() => {
+              btn.textContent = "Copy";
+            }, 1500);
+          }
+        });
+        pre.appendChild(btn);
+      });
+    }
+
+    function getSeverityClass(sev) {
+      const s = String(sev || "").toUpperCase();
+      if (s === "SEV-1") return "sev-1";
+      if (s === "SEV-3") return "sev-3";
+      return "sev-2";
+    }
+
+    function renderDiagnosisResults(data) {
+      appState.lastDiagnosis = data;
+
+      const statelessEl = document.getElementById("statelessOut");
+      statelessEl.innerHTML = marked.parse(data.stateless_response || "");
+      statelessEl.querySelectorAll("pre").forEach((p) => p.classList.add("no-copy-pad"));
+
+      const severity = data.severity || "SEV-2";
+      const sevClass = getSeverityClass(severity);
+      const confScore = typeof data.confidence_score === "number" ? data.confidence_score : 0;
+      const confLabel = data.confidence_label || "Low Match";
+      const confLowClass = confScore < 45 ? " conf-low" : "";
+      const blastRadius = data.blast_radius || "Impact scope pending further telemetry.";
+
+      const pillsHtml =
+        (data.has_live_feedback
+          ? `<span class="live-pill">&#10003; Grounded with Live Feedback Memory</span>`
+          : "") +
+        (data.prevented_repeated_mistake
+          ? `<span class="prevented-pill">&#9888; Dead-End Warning Surfaced</span>`
+          : "");
+
+      const hindsightEl = document.getElementById("hindsightOut");
+      hindsightEl.innerHTML =
+        `<div class="diag-meta-box">` +
+          `<div class="badge-row">` +
+            `<span class="sev-badge ${sevClass}">${escapeHtml(severity)}</span>` +
+            `<span class="conf-badge${confLowClass}">${escapeHtml(confLabel)} &mdash; ${escapeHtml(confScore)}%</span>` +
+          `</div>` +
+          `<div class="blast-radius"><strong>Blast Radius:</strong> ${escapeHtml(blastRadius)}</div>` +
+        `</div>` +
+        pillsHtml +
+        marked.parse(data.hindsight_response || "");
+
+      attachCopyButtons(hindsightEl);
+
+      const mc = data.memory_card || {};
+      const why = data.why_recalled || {};
+      const memChunks = (data.recalled_memories || "").split("\n\n").filter(Boolean);
+
+      document.getElementById("memoryOut").innerHTML = `
+        <div class="structured-card">
+          <h4>&#129504; Recalled Memory</h4>
+          <div class="structured-row"><strong>${escapeHtml(mc.incident_id || "Match")}</strong></div>
+          <div class="structured-row">&#128197; ${escapeHtml(mc.date || "Recent")}</div>
+          <div class="structured-row">&#9881;&#65039; ${escapeHtml(mc.service || "Azure service")}</div>
+          <div class="structured-row">&#10060; <strong>Previous failed fix:</strong> ${escapeHtml(mc.failed_fix || "N/A")}</div>
+          <div class="structured-row">&#9989; <strong>Winning fix:</strong> ${escapeHtml(mc.winning_fix || "N/A")}</div>
+        </div>
+        <div class="why-card">
+          <h4>&#128270; Why this incident was recalled</h4>
+          <div class="structured-row">&bull; <strong>Service:</strong> ${escapeHtml(why.service || "N/A")}</div>
+          <div class="structured-row">&bull; <strong>Error:</strong> ${escapeHtml(why.error || "N/A")}</div>
+          <div class="structured-row">&bull; <strong>Dependency:</strong> ${escapeHtml(why.dependency || "N/A")}</div>
+          <div class="structured-row">&bull; <strong>Failure pattern:</strong> ${escapeHtml(why.pattern || "N/A")}</div>
+        </div>
+        <span class="raw-toggle" onclick="toggleRaw()">Show/Hide raw Hindsight memories (${memChunks.length})</span>
+        <div id="rawMemList" style="display:none;">
+          ${memChunks.map((m) => `<div class="memory-item">${escapeHtml(m)}</div>`).join("")}
+        </div>
+      `;
+
+      highlightFlow(data.has_live_feedback ? [1, 2, 3, 4, 5, 6] : [1, 2, 3]);
+    }
 
     function setAlert(text) {
       document.getElementById("alertInput").value = text;
       document.getElementById("fbStatus").textContent = "";
       document.getElementById("fbNote").value = "";
+      setIngestStatus("");
+      appState.lastDiagnosis = null;
+      appState.lastOutcome = "PENDING";
       document.getElementById("statelessOut").innerHTML = "<p class='placeholder'>Click \"Diagnose Incident\" to compare generic AI vs. Hindsight-powered PostMortem-X.</p>";
       document.getElementById("hindsightOut").innerHTML = "<p class='placeholder'>Waiting for alert...</p>";
-      document.getElementById("memoryOut").innerHTML = "<p class='placeholder'>Recalled past incidents will appear here.</p>";
+      document.getElementById("memoryOut").innerHTML = "<p class='placeholder'>Structured memory match &amp; recall reasoning will appear here.</p>";
+      highlightFlow([1]);
+    }
+
+    function toggleRaw() {
+      const el = document.getElementById("rawMemList");
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function toggleFeedDrawer() {
+      appState.feedOpen = !appState.feedOpen;
+      const drawer = document.getElementById("timelineDrawer");
+      const arrow = document.getElementById("feedArrow");
+      drawer.classList.toggle("open", appState.feedOpen);
+      arrow.innerHTML = appState.feedOpen ? "&#9662;" : "&#9656;";
+    }
+
+    function toggleTimelineItem(idx) {
+      const el = document.getElementById(`tl-item-${idx}`);
+      if (el) el.classList.toggle("expanded");
+    }
+
+    function renderHistoryFeed(items) {
+      appState.historyItems = items || [];
+      document.getElementById("feedCount").textContent = String(appState.historyItems.length);
+      document.getElementById("feedBankLabel").textContent = appState.currentBank;
+      const listEl = document.getElementById("timelineList");
+
+      if (!appState.historyItems.length) {
+        listEl.innerHTML = `<p class="placeholder">No live engineer feedback saved in bank "${escapeHtml(appState.currentBank)}" yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.historyItems.map((item, idx) => {
+        const isWorked = String(item.outcome || "").toUpperCase() === "WORKED";
+        const chipClass = isWorked ? "outcome-worked" : "outcome-failed";
+        return `
+          <div class="timeline-item" id="tl-item-${idx}" onclick="toggleTimelineItem(${idx})">
+            <div class="timeline-item-top">
+              <span class="timeline-summary">${escapeHtml(item.incident_summary || "Incident")}</span>
+              <span class="timeline-meta">
+                <span class="outcome-chip ${chipClass}">${escapeHtml(item.outcome || "LOGGED")}</span>
+                <span>${escapeHtml(item.bank_id || appState.currentBank)}</span>
+                <span>${escapeHtml(formatTimestamp(item.timestamp))}</span>
+              </span>
+            </div>
+            <div class="timeline-note"><strong>Engineer Note:</strong> ${escapeHtml(item.notes || "")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function refreshStats() {
+      try {
+        const res = await fetch(`${API}/stats?bank_id=${encodeURIComponent(appState.currentBank)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById("statRetained").textContent = String(data.total_incidents_retained ?? 0);
+        document.getElementById("statPrevented").textContent = String(data.repeated_mistakes_prevented ?? 0);
+        document.getElementById("statFeedback").textContent = String(data.live_feedback_count ?? 0);
+        renderHistoryFeed(data.recent_history || []);
+      } catch (err) {
+        // Backend may not be running yet; keep UI functional
+      }
+    }
+
+    async function onBankChange() {
+      const sel = document.getElementById("bankSelect");
+      appState.currentBank = sel.value || "postmortem-x";
+      document.getElementById("activeBankBadge").textContent = appState.currentBank;
+      document.getElementById("feedBankLabel").textContent = appState.currentBank;
+      setIngestStatus(`Switched bank to ${appState.currentBank}`, "#a5b4fc");
+      await refreshStats();
+    }
+
+    function readLogFile(file) {
+      if (!file) return;
+      const lower = file.name.toLowerCase();
+      if (!lower.endsWith(".log") && !lower.endsWith(".txt")) {
+        setIngestStatus("Please upload a .log or .txt file.", "#fbbf24");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = String(e.target.result || "").trim();
+        if (!text) {
+          setIngestStatus(`File "${file.name}" is empty.`, "#fbbf24");
+          return;
+        }
+        document.getElementById("alertInput").value = text;
+        const trimNote = text.length > 3500 ? " (smart_trim will compact it)" : "";
+        setIngestStatus(`Loaded ${file.name} (${text.length.toLocaleString()} chars)${trimNote}`, "#4ade80");
+        highlightFlow([1]);
+      };
+      reader.onerror = () => {
+        setIngestStatus(`Failed to read ${file.name}.`, "#f87171");
+      };
+      reader.readAsText(file);
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      readLogFile(file);
+      event.target.value = "";
+    }
+
+    function setupDragAndDrop() {
+      const ta = document.getElementById("alertInput");
+      if (!ta) return;
+
+      ["dragenter", "dragover"].forEach((evtName) => {
+        ta.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          ta.classList.add("drag-over");
+        });
+      });
+
+      ["dragleave", "drop"].forEach((evtName) => {
+        ta.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          ta.classList.remove("drag-over");
+        });
+      });
+
+      ta.addEventListener("drop", (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) readLogFile(file);
+      });
+    }
+
+    async function loadLatestWebhook() {
+      setIngestStatus("Checking latest Azure webhook...", "#38bdf8");
+      try {
+        const res = await fetch(`${API}/webhook/latest`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to load webhook");
+        if (!data.available || !data.webhook) {
+          setIngestStatus("No Azure webhook received yet. POST to /webhook/azure first.", "#fbbf24");
+          return;
+        }
+        const wh = data.webhook;
+        document.getElementById("alertInput").value = wh.alert_text || "";
+        if (wh.bank_id) {
+          const sel = document.getElementById("bankSelect");
+          const hasOption = Array.from(sel.options).some((o) => o.value === wh.bank_id);
+          if (hasOption) {
+            sel.value = wh.bank_id;
+            appState.currentBank = wh.bank_id;
+            document.getElementById("activeBankBadge").textContent = appState.currentBank;
+          }
+        }
+        if (wh.diagnosis) {
+          renderDiagnosisResults(wh.diagnosis);
+        }
+        const svc = (wh.webhook_meta && wh.webhook_meta.service) || "azure-alert";
+        setIngestStatus(`Loaded webhook: ${svc}`, "#4ade80");
+        await refreshStats();
+      } catch (err) {
+        setIngestStatus(`Webhook error: ${err.message}`, "#f87171");
+      }
     }
 
     async function runDiagnose() {
@@ -262,29 +1168,27 @@
       btn.disabled = true;
       btn.textContent = "Analyzing...";
       document.getElementById("fbStatus").textContent = "";
-      document.getElementById("fbNote").value = "";
       document.getElementById("statelessOut").innerHTML = "<p class='placeholder'>Generating baseline response...</p>";
-      document.getElementById("hindsightOut").innerHTML = "<p class='placeholder'>Recalling Hindsight memories & analyzing...</p>";
+      document.getElementById("hindsightOut").innerHTML = "<p class='placeholder'>Recalling Hindsight memories &amp; analyzing...</p>";
       document.getElementById("memoryOut").innerHTML = "<p class='placeholder'>Querying bank...</p>";
+      highlightFlow([1, 2]);
 
       try {
         const res = await fetch(`${API}/diagnose`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ alert_text: alertText })
+          body: JSON.stringify({
+            alert_text: alertText,
+            bank_id: appState.currentBank
+          })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "API error");
 
-        document.getElementById("statelessOut").innerHTML = marked.parse(data.stateless_response || "");
-        document.getElementById("hindsightOut").innerHTML = marked.parse(data.hindsight_response || "");
-
-        const memChunks = (data.recalled_memories || "").split("\n\n").filter(Boolean);
-        document.getElementById("memoryOut").innerHTML = memChunks.length
-          ? memChunks.map(m => `<div class="memory-item">${m}</div>`).join("")
-          : "<p class='placeholder'>No matching memories recalled.</p>";
+        renderDiagnosisResults(data);
+        await refreshStats();
       } catch (err) {
-        document.getElementById("hindsightOut").innerHTML = `<p style="color:#f87171;">Error: ${err.message}</p>`;
+        document.getElementById("hindsightOut").innerHTML = `<p style="color:#f87171;">Error: ${escapeHtml(err.message)}</p>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "Diagnose Incident";
@@ -293,23 +1197,137 @@
 
     async function sendFeedback(outcome) {
       const alertText = document.getElementById("alertInput").value.trim();
-      const notes = document.getElementById("fbNote").value.trim() || `Marked as ${outcome} from live dashboard`;
+      const notes = document.getElementById("fbNote").value.trim();
       const statusEl = document.getElementById("fbStatus");
-      statusEl.textContent = "Saving to Hindsight...";
+
+      if (notes.length < 10) {
+        statusEl.style.color = "#fbbf24";
+        statusEl.textContent = "Please write a short meaningful note (10+ chars) first.";
+        return;
+      }
+
+      statusEl.style.color = "#38bdf8";
+      statusEl.textContent = `Saving to Hindsight (${appState.currentBank})...`;
+      highlightFlow([1, 2, 3, 4]);
 
       try {
         const res = await fetch(`${API}/feedback`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ incident_summary: alertText, outcome, notes })
+          body: JSON.stringify({
+            incident_summary: alertText,
+            outcome,
+            notes,
+            bank_id: appState.currentBank
+          })
         });
-        if (!res.ok) throw new Error("Failed to save");
-        statusEl.textContent = `Saved (${outcome}) to Hindsight memory bank!`;
-        document.getElementById("fbNote").value = "";
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to save");
+
+        appState.lastOutcome = outcome;
+        statusEl.style.color = "#4ade80";
+        statusEl.textContent = `Saved (${outcome}) to ${appState.currentBank}! Click "payments-api follow-up" to verify live recall.`;
+        highlightFlow([1, 2, 3, 4, 5]);
+        await refreshStats();
       } catch (err) {
+        statusEl.style.color = "#f87171";
         statusEl.textContent = `Error: ${err.message}`;
       }
     }
+
+    function triggerMarkdownDownload(markdown, filename) {
+      const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadCurrentReport() {
+      if (!appState.lastReportMarkdown) return;
+      triggerMarkdownDownload(appState.lastReportMarkdown, appState.lastReportFilename);
+    }
+
+    function openReportModal(markdown, filename) {
+      document.getElementById("modalTitle").textContent = `Post-Mortem Report — ${filename}`;
+      document.getElementById("modalReportBody").innerHTML = marked.parse(markdown || "");
+      document.getElementById("reportModal").classList.add("open");
+    }
+
+    function closeReportModal() {
+      document.getElementById("reportModal").classList.remove("open");
+    }
+
+    function onModalBackdropClick(event) {
+      if (event.target && event.target.id === "reportModal") {
+        closeReportModal();
+      }
+    }
+
+    async function exportPostMortem(openForPrint) {
+      const alertText = document.getElementById("alertInput").value.trim();
+      const statusEl = document.getElementById("fbStatus");
+      const exportBtn = document.getElementById("exportBtn");
+      const printBtn = document.getElementById("printPdfBtn");
+
+      if (!alertText) {
+        statusEl.style.color = "#fbbf24";
+        statusEl.textContent = "Enter or diagnose an alert before exporting a post-mortem report.";
+        return;
+      }
+
+      exportBtn.disabled = true;
+      printBtn.disabled = true;
+      statusEl.style.color = "#38bdf8";
+      statusEl.textContent = "Generating structured Post-Mortem report via Groq...";
+
+      try {
+        const res = await fetch(`${API}/export-postmortem`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            alert_text: alertText,
+            recalled_memory: (appState.lastDiagnosis && appState.lastDiagnosis.recalled_memories) || "",
+            diagnosis_markdown: (appState.lastDiagnosis && appState.lastDiagnosis.hindsight_response) || "",
+            outcome: appState.lastOutcome || "PENDING",
+            notes: document.getElementById("fbNote").value.trim(),
+            bank_id: appState.currentBank
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Export failed");
+
+        appState.lastReportMarkdown = data.markdown || "";
+        appState.lastReportFilename = data.filename || "postmortem-report.md";
+
+        if (openForPrint) {
+          openReportModal(appState.lastReportMarkdown, appState.lastReportFilename);
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "Report ready — click 'Print / Save as PDF' in the preview modal.";
+        } else {
+          triggerMarkdownDownload(appState.lastReportMarkdown, appState.lastReportFilename);
+          openReportModal(appState.lastReportMarkdown, appState.lastReportFilename);
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = `Downloaded ${appState.lastReportFilename} (PDF print preview opened).`;
+        }
+      } catch (err) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = `Export error: ${err.message}`;
+      } finally {
+        exportBtn.disabled = false;
+        printBtn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setupDragAndDrop();
+      refreshStats();
+      highlightFlow([1]);
+    });
   </script>
 </body>
 </html>
